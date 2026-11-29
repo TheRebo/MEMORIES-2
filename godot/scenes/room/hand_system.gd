@@ -54,6 +54,9 @@ func update() -> void:
 	if _dragging:
 		_dragging.drag_to(p)
 		var z := _find_zone(p, _dragging)
+		var dirty := z != null and z.is_dirty()
+		if dirty:
+			z = null
 		if z != _hover_zone:
 			if _hover_zone:
 				_hover_zone.set_target_state("candidate")
@@ -62,6 +65,7 @@ func update() -> void:
 				z.set_target_state("hover")
 				Sfx.play("ui_hover", 0.4)
 		Input.set_default_cursor_shape(Input.CURSOR_DRAG)
+		room.hud.hover_label(room.pointer_screen, "Masih kotor, bersihkan dulu" if dirty else "")
 		return
 	if c.hands_busy() or c.cinematic or Modal.is_open() or not room.pointer_in_world():
 		_set_hover(null, null)
@@ -102,7 +106,7 @@ func _start_drag(item: Item, w: Vector2) -> void:
 	item.begin_drag(w)
 	Sfx.play("pickup", 1.0, 120)
 	for z: Zone in room.zones:
-		if z.can_accept(item):
+		if z.can_accept(item) and not z.is_dirty():
 			z.set_target_state("candidate")
 
 
@@ -118,6 +122,13 @@ func drop() -> void:
 	for z: Zone in room.zones:
 		z.set_target_state("off")
 	_hover_zone = null
+	room.hud.hover_label(room.pointer_screen, "")
+	if zone and zone.is_dirty():
+		item.return_home()
+		Sfx.play("item_return", 0.6)
+		var spot := zone.label_text if zone.label_text != "" else "Tempatnya"
+		room.ctx.hint.emit(room.pointer_screen, "%s masih kotor. Bersihkan dulu, baru taruh barangnya." % spot)
+		return
 	if zone:
 		zone.receive(item)
 		if item.trash:

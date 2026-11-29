@@ -72,6 +72,14 @@ func _run() -> void:
 		await _wait(1.5)
 		var room := _screen()
 		_check(String(room.name).begins_with("Room"), "room %s loads" % id)
+		for z: Node in room.get("zones"):
+			var grimy := false
+			for c in z.get_children():
+				grimy = grimy or c.get("remaining") != null
+			_check(z.call("is_dirty") == grimy, "%s/%s refuses items only while dirty" % [id, z.name])
+		for t: Node in room.find_children("Tanaman*", "", true, false):
+			for c in t.get_children():
+				_check(c.get("remaining") == null, "%s/%s has no dirt on the plant" % [id, t.name])
 		# The first-time tutorial opens after 1.7 s.
 		await _wait(2.5)
 		await _close_dialogs()

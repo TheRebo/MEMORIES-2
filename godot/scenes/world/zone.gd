@@ -25,6 +25,14 @@ func can_accept(it: Item) -> bool:
 	return not (limit and received >= capacity)
 
 
+## True while any grime on this piece of furniture is left to clean.
+func is_dirty() -> bool:
+	for c in get_children():
+		if c is Dirt and not (c as Dirt).done:
+			return true
+	return false
+
+
 ## Cue while a matching item is dragged: gentle pulse, brighter when hovered.
 func set_target_state(state: String) -> void:
 	modulate = Color(1.0, 0.94, 0.75) if state == "hover" else Color.WHITE
