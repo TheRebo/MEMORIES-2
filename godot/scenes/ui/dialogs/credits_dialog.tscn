@@ -87,7 +87,6 @@ theme_override_constants/separation = 10
 
 [node name="Thanks" type="Label" parent="Center/Frame/Layout/Body"]
 unique_name_in_owner = true
-theme_type_variation = &"DimLabel"
 text = ""
 horizontal_alignment = 1
 
