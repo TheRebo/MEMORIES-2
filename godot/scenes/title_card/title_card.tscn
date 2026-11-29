@@ -3,6 +3,22 @@
 [ext_resource type="Script" uid="uid://djx2n3xc2f1rd" path="res://scenes/title_card/title_card.gd" id="1_75372"]
 [ext_resource type="Texture2D" uid="uid://8v14s023gltn" path="res://assets/ui/title_logo_trim.png" id="2_5fd0c"]
 
+[sub_resource type="Gradient" id="Gradient_vig"]
+offsets = PackedFloat32Array(0.45, 1)
+colors = PackedColorArray(0.33, 0.2, 0.11, 0, 0.33, 0.2, 0.11, 0.42)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vig"]
+gradient = SubResource("Gradient_vig")
+width = 256
+height = 144
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1.05, 1.05)
+
+[sub_resource type="Gradient" id="Gradient_mote"]
+offsets = PackedFloat32Array(0, 0.2, 0.75, 1)
+colors = PackedColorArray(0.55, 0.36, 0.2, 0, 0.55, 0.36, 0.2, 0.55, 0.55, 0.36, 0.2, 0.4, 0.55, 0.36, 0.2, 0)
+
 [node name="TitleCard" type="Control" unique_id=514286361]
 layout_mode = 3
 anchors_preset = 15
@@ -13,7 +29,8 @@ grow_vertical = 2
 script = ExtResource("1_75372")
 
 [node name="Background" type="ColorRect" parent="." unique_id=984464012]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -21,26 +38,114 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.99462336, 0.9469289, 0.8464172, 1)
 
-[node name="Content" type="VBoxContainer" parent="." unique_id=1996118991]
-layout_mode = 0
+[node name="Motes" type="CPUParticles2D" parent="." unique_id=1203774411]
+unique_name_in_owner = true
+position = Vector2(640, 740)
+amount = 36
+lifetime = 9.0
+preprocess = 9.0
+emission_shape = 3
+emission_rect_extents = Vector2(660, 10)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 40.0
+initial_velocity_max = 85.0
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Gradient_mote")
+
+[node name="Vignette" type="TextureRect" parent="." unique_id=1650033912]
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 18
+texture = SubResource("GradientTexture2D_vig")
+expand_mode = 1
+
+[node name="Content" type="VBoxContainer" parent="." unique_id=1996118991]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="Logo" type="TextureRect" parent="Content" unique_id=1494656805]
-custom_minimum_size = Vector2(640, 165)
+unique_name_in_owner = true
+custom_minimum_size = Vector2(614, 158)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 texture = ExtResource("2_5fd0c")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Divider" type="HBoxContainer" parent="Content" unique_id=1388150367]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="LineL" type="ColorRect" parent="Content/Divider" unique_id=1871104462]
+custom_minimum_size = Vector2(150, 2)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.36, 0.2, 0.7)
+
+[node name="Dot" type="ColorRect" parent="Content/Divider" unique_id=412339921]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.36, 0.2, 0.9)
+
+[node name="LineR" type="ColorRect" parent="Content/Divider" unique_id=1559221840]
+custom_minimum_size = Vector2(150, 2)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.55, 0.36, 0.2, 0.7)
+
 [node name="Thanks" type="Label" parent="Content" unique_id=93240466]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_type_variation = &"PaperDisplayLabel"
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+
+[node name="Byline" type="Label" parent="Content" unique_id=1739004128]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"PaperSoftLabel"
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="." unique_id=1093345726]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -56.0
+offset_right = 260.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_type_variation = &"PaperSoftLabel"
+theme_override_font_sizes/font_size = 16
+text = "Klik di mana saja untuk kembali ke menu"
 horizontal_alignment = 1

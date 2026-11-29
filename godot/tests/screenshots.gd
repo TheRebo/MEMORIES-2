@@ -133,6 +133,9 @@ func _run() -> void:
 	main.call("go", "Story", {"which": "ending"}, 0.2)
 	await _wait(3.0)
 	await _shot("ending_black")
+	main.call("go", "TitleCard", {}, 0.2)
+	await _wait(5.0)
+	await _shot("title_card")
 
 	main.call("go", "Menu", {}, 0.2)
 	await _wait(2.0)

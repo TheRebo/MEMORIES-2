@@ -16,6 +16,7 @@ static func make() -> CreditsDialog:
 func build() -> void:
 	var c: Dictionary = Db.story.get("credits", {})
 	_game_title.text = String(c.get("title", "MEMORIES"))
+	(%Heading as Label).text = String(c.get("teamName", "Tim"))
 	for n: String in c.get("team", []):
 		var l := UI.label(n, "PaperDisplayLabel", 22)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
