@@ -61,6 +61,14 @@ jobs:
           grep -E "^SHOT" shots.log || true
           grep -nE "SCRIPT ERROR|^ERROR:" shots.log | grep -v "still in use at exit" | head -40 || true
 
+      - name: Store-page screenshots (1280x720)
+        if: always()
+        run: |
+          timeout 300 xvfb-run -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 \
+            --resolution 1280x720 --script res://tests/itch_shots.gd > itch.log 2>&1 || true
+          grep -E "^ITCH-SHOT" itch.log || true
+          grep -nE "SCRIPT ERROR|^ERROR:" itch.log | grep -v "still in use at exit" | head -20 || true
+
       - name: Print import settings
         if: always()
         run: |
@@ -77,4 +85,5 @@ jobs:
           name: godot-logs
           path: |
             godot/*.log
+            godot/itch_*.png
             godot/**/*.import
