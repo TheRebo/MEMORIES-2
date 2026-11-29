@@ -27,7 +27,14 @@ func _shot(name: String) -> void:
 	var img := root.get_texture().get_image()
 	var path := ProjectSettings.globalize_path("res://") + "itch_%s.png" % name
 	img.save_png(path)
-	print("ITCH-SHOT ", path, " ", img.get_size())
+	# Also printed as base64 between markers, for when the artifact cannot be fetched.
+	var b64 := Marshalls.raw_to_base64(img.save_png_to_buffer())
+	print("ITCH-BEGIN ", name)
+	var i := 0
+	while i < b64.length():
+		print("ITCH ", b64.substr(i, 3000))
+		i += 3000
+	print("ITCH-END ", name)
 
 
 func _close(room: Node) -> void:
