@@ -50,7 +50,41 @@ func _screen() -> Node:
 	return main.get("current")
 
 
+## Every character the game can show must exist in the font that draws it (or its
+## fallback). A web export has no system fonts, so a missing glyph shows as a box there.
+func _check_fonts() -> void:
+	var text := "()%/:+-!?.,'\"0123456789"
+	for f: String in ["rooms", "story", "game"]:
+		text += JSON.stringify(JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % f)))
+	var scripts: Array[String] = [
+		"res://scenes/room/room.gd", "res://scenes/room/hud/hud.gd",
+		"res://scenes/room/tool_system.gd", "res://scenes/ui/dialogs/pause_dialog.gd",
+	]
+	for path in scripts:
+		text += FileAccess.get_file_as_string(path)
+	var theme: Theme = load("res://resources/theme/main_theme.tres")
+	var fonts: Array[Font] = [theme.default_font, theme.get_font("font", "DisplayLabel")]
+	for font in fonts:
+		var chain: Array[Font] = [font]
+		chain.append_array(font.fallbacks)
+		if font is FontVariation:
+			chain.append((font as FontVariation).base_font)
+		var missing := ""
+		for i in text.length():
+			var c := text.unicode_at(i)
+			if c < 32 or c == 127 or missing.contains(char(c)):
+				continue
+			var ok := false
+			for f in chain:
+				ok = ok or (f != null and f.has_char(c))
+			if not ok:
+				missing += char(c)
+		var note := "" if missing == "" else " (missing: %s)" % missing
+		_check(missing == "", "font %s draws every character%s" % [font.resource_path.get_file(), note])
+
+
 func _run() -> void:
+	_check_fonts()
 	var gs: Node = root.get_node("GameState")
 	gs.call("new_game")
 	var packed: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))

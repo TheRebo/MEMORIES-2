@@ -1,0 +1,8 @@
+[gd_resource type="FontVariation" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/yoster.ttf" id="1_yoster"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cairopixel.ttf" id="2_cairo"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("2_cairo")])
+base_font = ExtResource("1_yoster")

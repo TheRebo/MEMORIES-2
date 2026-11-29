@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scenes/room/hud/alert_card.gd" id="1_1cf61"]
-[ext_resource type="FontFile" path="res://assets/fonts/yoster.ttf" id="2_72b26"]
+[ext_resource type="FontVariation" path="res://resources/theme/yoster_fallback.tres" id="2_72b26"]
 
 [node name="AlertCard" type="PanelContainer"]
 mouse_filter = 2
